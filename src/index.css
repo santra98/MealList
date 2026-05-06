@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:    "Poppins", sans-serif;
+  --font-serif:   "Playfair Display", serif;
+
+  /* Warm food market palette — inspired by the reference image */
+  --color-bg:         #FFFCF0;
+  --color-card:       #FFFFFF;
+  --color-hero:       #F5C518;
+  --color-primary:    #E07B1A;
+  --color-primary-dk: #C0620E;
+  --color-green:      #4A7C2F;
+  --color-green-lt:   #EAF4E0;
+  --color-text:       #1E130A;
+  --color-mid:        #6B4A28;
+  --color-soft:       #A0825A;
+  --color-border:     #EFE0C0;
+  --color-pale:       #FFF5D0;
+  --color-orange-lt:  #FEF0DC;
+
+  --animate-fade-up:  fadeUp 0.45s ease forwards;
+  --animate-pop:      pop 0.4s cubic-bezier(0.34,1.4,0.64,1) forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0%   { background-position: -700px 0; }
+  100% { background-position:  700px 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #f5e8c8 25%, #eedcb0 50%, #f5e8c8 75%);
+  background-size: 700px 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Poppins", sans-serif;
+    background-color: #FFFCF0;
+    color: #1E130A;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar       { width: 5px; }
+  ::-webkit-scrollbar-track { background: #FFF5D0; }
+  ::-webkit-scrollbar-thumb { background: #E07B1A; border-radius: 4px; }
+}
